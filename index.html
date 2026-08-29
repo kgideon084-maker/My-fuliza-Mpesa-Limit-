@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safaricom Fuliza Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            safaricom: {
+              DEFAULT: '#00A859',
+              dark: '#008544',
+              light: '#E6F6EC',
+              accent: '#70C041'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+
+  <div class="bg-safaricom text-white py-2 px-4 text-sm">
+    <div class="max-w-6xl mx-auto flex justify-between items-center overflow-hidden">
+      <div id="live-ticker" class="flex items-center space-x-2 animate-pulse">
+        <span class="bg-white/20 p-1 rounded-full"><i data-lucide="check-circle" class="w-4 h-4"></i></span>
+        <span id="ticker-text" class="font-medium">076634***17 successfully raised to Ksh 41,450 (30 secs ago)</span>
+      </div>
+      <span class="hidden md:inline-block text-xs bg-black/20 px-2 py-1 rounded">Live Updates</span>
+    </div>
+  </div>
+
+  <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-2">
+        <div class="bg-safaricom text-white font-bold p-2 rounded-lg text-lg tracking-wider">
+          FULIZA
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-gray-900 leading-tight">Safaricom Portal</span>
+          <span class="text-xs text-safaricom font-semibold">Official Partner Services</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700">
+        <a href="#services" class="hover:text-safaricom transition-colors">Services</a>
+        <a href="#verify" class="hover:text-safaricom transition-colors">Increase Limit</a>
+        <a href="#support" class="hover:text-safaricom transition-colors">Support</a>
+        <a href="#verify" class="bg-safaricom hover:bg-safaricom-dark text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+          Check Account
+        </a>
+      </nav>
+
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 pt-2 pb-4 space-y-2">
+      <a href="#services" class="block py-2 text-gray-700 hover:text-safaricom font-medium">Services</a>
+      <a href="#verify" class="block py-2 text-gray-700 hover:text-safaricom font-medium">Increase Limit</a>
+      <a href="#support" class="block py-2 text-gray-700 hover:text-safaricom font-medium">Support</a>
+      <a href="#verify" class="block w-full text-center bg-safaricom text-white py-2 rounded-lg font-semibold">
+        Check Account
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <section id="verify" class="py-12 md:py-16 bg-gradient-to-b from-safaricom-light/30 to-gray-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div id="step-1" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4 text-center lg:text-left">
+            <span class="inline-block bg-safaricom-light text-safaricom font-semibold text-xs px-3 py-1 rounded-full border border-safaricom/20">
+              Instant Limit Upgrade
+            </span>
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">
+              Increase Your Fuliza Limit Online
+            </h1>
+            <p class="text-gray-600 text-base md:text-lg">
+              Check balances, view limits, pay activation fees, and manage your financial services easily and securely.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 text-sm text-gray-600">
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="shield-check" class="w-5 h-5 text-safaricom"></i>
+                <span>Instant Verification</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="zap" class="w-5 h-5 text-safaricom"></i>
+                <span>Real-time Processing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8">
+              <div class="mb-6">
+                <h2 class="text-xl font-bold text-gray-900">Verify Your Account</h2>
+                <p class="text-sm text-gray-500">Enter your details below to check eligibility for limit extension.</p>
+              </div>
+
+              <form id="fuliza-form" onsubmit="handleInitialSubmit(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Full Name (Two Names)</label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                      <i data-lucide="user" class="w-5 h-5"></i>
+                    </span>
+                    <input type="text" id="user-name" required placeholder="e.g. John Doe" pattern="^[A-Za-z]+(\s+[A-Za-z]+)+$" inputmode="text" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-safaricom focus:border-safaricom outline-none transition text-sm">
+                  </div>
+                  <p class="text-[11px] text-gray-400 mt-1">Provide at least two names separated by space.</p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Safaricom Phone Number</label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                      <i data-lucide="phone" class="w-5 h-5"></i>
+                    </span>
+                    <input type="tel" id="user-phone" required placeholder="0712345678" pattern="^(07|01)[0-9]{8}$" inputmode="numeric" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-safaricom focus:border-safaricom outline-none transition text-sm">
+                  </div>
+                  <p class="text-[11px] text-gray-400 mt-1">Must start with 07 or 01 (10 digits).</p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">National ID Number</label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                      <i data-lucide="credit-card" class="w-5 h-5"></i>
+                    </span>
+                    <input type="text" id="user-id" required placeholder="12345678" pattern="^[0-9]{7,9}$" inputmode="numeric" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-safaricom focus:border-safaricom outline-none transition text-sm">
+                  </div>
+                  <p class="text-[11px] text-gray-400 mt-1">Must be 7, 8, or 9 digits.</p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Your Current Fuliza Limit (Ksh)</label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                      <i data-lucide="wallet" class="w-5 h-5"></i>
+                    </span>
+                    <input type="number" id="user-limit" required placeholder="e.g. 0 or 1500" min="0" step="1" inputmode="numeric" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-safaricom focus:border-safaricom outline-none transition text-sm">
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full bg-safaricom hover:bg-safaricom-dark text-white font-bold py-3 rounded-lg shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2 mt-6">
+                  <span>Verify Account & Continue</span>
+                  <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="loader-1" class="hidden text-center py-16 max-w-md mx-auto">
+          <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 space-y-6">
+            <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border-4 border-safaricom/20 border-t-safaricom animate-spin"></div>
+              <i data-lucide="bot" class="w-8 h-8 text-safaricom"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900">Zuri AI Analysis</h3>
+              <p class="text-xs text-safaricom font-semibold mt-1">Analyzing line history & records...</p>
+            </div>
+            <p class="text-xs text-gray-500">Please hold on while Zuri AI validates your Safaricom M-PESA history to calculate maximum boost options.</p>
+          </div>
+        </div>
+
+        <div id="step-2" class="hidden max-w-4xl mx-auto space-y-8">
+          <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-safaricom flex flex-wrap justify-between items-center gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-semibold text-safaricom uppercase tracking-wider">Verified Profile</span>
+              <h3 id="profile-name" class="text-lg font-bold text-gray-900">John Doe</h3>
+              <p class="text-xs text-gray-500">National ID: <span id="profile-id" class="font-mono text-gray-700">12345678</span></p>
+            </div>
+            <div class="bg-safaricom-light px-4 py-2 rounded-xl text-right">
+              <span class="text-xs text-gray-600 block">Current Limit</span>
+              <span id="profile-limit" class="font-bold text-safaricom text-base">Ksh 0</span>
+            </div>
+          </div>
+
+          <div class="text-center space-y-2">
+            <h2 id="dynamic-greeting" class="text-2xl font-bold text-gray-900">Good Day</h2>
+            <p class="text-gray-600 text-sm max-w-lg mx-auto">
+              Zuri AI has analyzed your account. Please select your target Fuliza limit boost tier below to proceed.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div onclick="selectTier(this, 8000, 250)" class="tier-card p-5 bg-white rounded-xl border-2 border-gray-200 cursor-pointer hover:border-safaricom transition relative">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Target Limit</span>
+                  <p class="text-2xl font-black text-gray-900">Ksh 8,000</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Activation Fee</span>
+                  <p class="text-lg font-bold text-safaricom">Ksh 250</p>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="selectTier(this, 15000, 400)" class="tier-card p-5 bg-white rounded-xl border-2 border-gray-200 cursor-pointer hover:border-safaricom transition relative">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Target Limit</span>
+                  <p class="text-2xl font-black text-gray-900">Ksh 15,000</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Activation Fee</span>
+                  <p class="text-lg font-bold text-safaricom">Ksh 400</p>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="selectTier(this, 30000, 750)" class="tier-card p-5 bg-white rounded-xl border-2 border-gray-200 cursor-pointer hover:border-safaricom transition relative">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Target Limit</span>
+                  <p class="text-2xl font-black text-gray-900">Ksh 30,000</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Activation Fee</span>
+                  <p class="text-lg font-bold text-safaricom">Ksh 750</p>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="selectTier(this, 50000, 1200)" class="tier-card p-5 bg-white rounded-xl border-2 border-gray-200 cursor-pointer hover:border-safaricom transition relative">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Target Limit</span>
+                  <p class="text-2xl font-black text-gray-900">Ksh 50,000</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Activation Fee</span>
+                  <p class="text-lg font-bold text-safaricom">Ksh 1,200</p>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="selectTier(this, 100000, 2200)" class="tier-card p-5 bg-white rounded-xl border-2 border-gray-200 cursor-pointer hover:border-safaricom transition relative">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Target Limit</span>
+                  <p class="text-2xl font-black text-gray-900">Ksh 100,000</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Activation Fee</span>
+                  <p class="text-lg font-bold text-safaricom">Ksh 2,200</p>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="selectTier(this, 400000, 5500)" class="tier-card p-5 bg-gradient-to-r from-safaricom-light/50 to-white rounded-xl border-2 border-safaricom/40 cursor-pointer hover:border-safaricom transition relative">
+              <span class="absolute -top-3 right-4 bg-safaricom text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Executive Tier</span>
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-semibold text-safaricom uppercase">Maximum Upgrade</span>
+                  <p class="text-2xl font-black text-gray-900">Ksh 400,000</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-gray-500 uppercase">Activation Fee</span>
+                  <p class="text-lg font-bold text-safaricom">Ksh 5,500</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="continue-btn-container" class="hidden text-center pt-4">
+            <button onclick="startSecondAnalysis()" class="bg-safaricom hover:bg-safaricom-dark text-white font-bold py-3.5 px-8 rounded-xl shadow-lg transition inline-flex items-center space-x-2">
+              <span>Proceed with Selected Boost</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="loader-2" class="hidden text-center py-16 max-w-md mx-auto">
+          <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 space-y-6">
+            <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border-4 border-safaricom/20 border-t-safaricom animate-spin"></div>
+              <i data-lucide="cpu" class="w-8 h-8 text-safaricom"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900">Zuri AI Limit Processing</h3>
+              <p class="text-xs text-safaricom font-semibold mt-1">Recording and staging limit boost request...</p>
+            </div>
+            <p class="text-xs text-gray-500">Securing dynamic allocation for your selected target limit. Please wait.</p>
+          </div>
+        </div>
+
+        <div id="step-3" class="hidden max-w-md mx-auto">
+          <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+            <div class="bg-safaricom text-white p-6 text-center">
+              <i data-lucide="shield-check" class="w-10 h-10 mx-auto mb-2"></i>
+              <h2 class="text-xl font-bold">Activation Request Staged</h2>
+              <p class="text-xs text-white/80 mt-1">Complete activation fee to finalize credit boost</p>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div class="space-y-3 divide-y divide-gray-100 text-sm">
+                <div class="flex justify-between pt-1">
+                  <span class="text-gray-500">Client Name</span>
+                  <span id="summary-name" class="font-semibold text-gray-900">John Doe</span>
+                </div>
+                <div class="flex justify-between pt-3">
+                  <span class="text-gray-500">National ID</span>
+                  <span id="summary-id" class="font-mono font-semibold text-gray-900">12345678</span>
+                </div>
+                <div class="flex justify-between pt-3">
+                  <span class="text-gray-500">Current Limit</span>
+                  <span id="summary-current" class="font-semibold text-gray-900">Ksh 0</span>
+                </div>
+                <div class="flex justify-between pt-3">
+                  <span class="text-gray-500">Requested Limit Tier</span>
+                  <span id="summary-target" class="font-bold text-safaricom">Ksh 8,000</span>
+                </div>
+                <div class="flex justify-between pt-3 text-base">
+                  <span class="font-bold text-gray-900">Required Activation Fee</span>
+                  <span id="summary-fee" class="font-extrabold text-safaricom">Ksh 250</span>
+                </div>
+              </div>
+
+              <div class="bg-safaricom-light/60 p-4 rounded-xl text-xs text-gray-600 space-y-1">
+                <p class="font-bold text-safaricom-dark">Payment Instruction:</p>
+                <p>Click below to initialize M-PESA STK Push prompt on your device for fee payment.</p>
+              </div>
+
+              <button onclick="alert('STK Push Request sent to your phone. Please enter your M-PESA PIN.')" class="w-full bg-safaricom hover:bg-safaricom-dark text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                <span>Pay Fee via M-PESA STK Push</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="services" class="py-12 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Discover Our Services</h2>
+          <p class="text-gray-600 mt-2 text-sm md:text-base">
+            Access your account, pay activation fees, track transactions, and manage services anytime with convenience and security.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-safaricom/40 hover:shadow-md transition">
+            <div class="w-12 h-12 bg-safaricom-light text-safaricom rounded-lg flex items-center justify-center mb-4">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">Limit Boost</h3>
+            <p class="text-xs text-gray-600">Request higher credit limits based on your mobile transaction history.</p>
+          </div>
+
+          <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-safaricom/40 hover:shadow-md transition">
+            <div class="w-12 h-12 bg-safaricom-light text-safaricom rounded-lg flex items-center justify-center mb-4">
+              <i data-lucide="check-square" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">Account Activation</h3>
+            <p class="text-xs text-gray-600">Process service activation and fee payments easily through online STK Push.</p>
+          </div>
+
+          <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-safaricom/40 hover:shadow-md transition">
+            <div class="w-12 h-12 bg-safaricom-light text-safaricom rounded-lg flex items-center justify-center mb-4">
+              <i data-lucide="pie-chart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">Balance Status</h3>
+            <p class="text-xs text-gray-600">Check current balances and active facilities instantly.</p>
+          </div>
+
+          <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:border-safaricom/40 hover:shadow-md transition">
+            <div class="w-12 h-12 bg-safaricom-light text-safaricom rounded-lg flex items-center justify-center mb-4">
+              <i data-lucide="headphones" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">24/7 Support</h3>
+            <p class="text-xs text-gray-600">Reach our dedicated customer support desk via WhatsApp or phone anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support" class="bg-gray-900 text-gray-300 py-10 border-t border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div>
+          <div class="font-bold text-white text-lg tracking-wide">Safaricom Fuliza Portal</div>
+          <p class="text-xs text-gray-400 mt-1">© 2026 Safaricom Fuliza Portal. All rights reserved.</p>
+        </div>
+
+        <div class="flex space-x-6 text-xs text-gray-400">
+          <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+          <a href="#" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Support</a>
+        </div>
+
+        <a href="https://wa.me/254722000000" target="_blank" class="inline-flex items-center space-x-2 text-xs bg-safaricom hover:bg-safaricom-dark text-white px-4 py-2 rounded-lg font-medium transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp Support (+254 722 000 000)</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Live Ticker Simulation
+    const updates = [
+      "0722***412 successfully raised to Ksh 28,500",
+      "0715***890 successfully raised to Ksh 15,000",
+      "0766***317 successfully raised to Ksh 41,450",
+      "0701***554 successfully raised to Ksh 35,000"
+    ];
+    let tickerIdx = 0;
+    setInterval(() => {
+      tickerIdx = (tickerIdx + 1) % updates.length;
+      document.getElementById('ticker-text').textContent = `${updates[tickerIdx]} (${Math.floor(Math.random() * 50 + 10)} secs ago)`;
+    }, 4000);
+
+    // Global User State
+    let userData = {
+      name: '',
+      phone: '',
+      id: '',
+      currentLimit: 0,
+      selectedTarget: 0,
+      selectedFee: 0
+    };
+
+    // Step 1 Submission
+    function handleInitialSubmit(e) {
+      e.preventDefault();
+
+      userData.name = document.getElementById('user-name').value.trim();
+      userData.phone = document.getElementById('user-phone').value.trim();
+      userData.id = document.getElementById('user-id').value.trim();
+      userData.currentLimit = parseInt(document.getElementById('user-limit').value) || 0;
+
+      document.getElementById('step-1').classList.add('hidden');
+      document.getElementById('loader-1').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('loader-1').classList.add('hidden');
+        setupStepTwo();
+        document.getElementById('step-2').classList.remove('hidden');
+      }, 6000);
+    }
+
+    // Dynamic Time Greeting Generator
+    function getDynamicGreeting(name) {
+      const hour = new Date().getHours();
+      let greeting = "Good Day";
+      if (hour < 12) greeting = "Good Morning";
+      else if (hour < 18) greeting = "Good Afternoon";
+      else greeting = "Good Evening";
+
+      return `${greeting} 👋, ${name}`;
+    }
+
+    // Set up Step 2 UI
+    function setupStepTwo() {
+      document.getElementById('profile-name').textContent = userData.name;
+      document.getElementById('profile-id').textContent = userData.id;
+      document.getElementById('profile-limit').textContent = `Ksh ${userData.currentLimit.toLocaleString()}`;
+      document.getElementById('dynamic-greeting').textContent = getDynamicGreeting(userData.name);
+    }
+
+    // Tier Selection Logic
+    function selectTier(element, targetAmount, feeAmount) {
+      document.querySelectorAll('.tier-card').forEach(card => {
+        card.classList.remove('border-safaricom', 'ring-2', 'ring-safaricom', 'bg-safaricom-light/30');
+      });
+
+      element.classList.add('border-safaricom', 'ring-2', 'ring-safaricom', 'bg-safaricom-light/30');
+
+      userData.selectedTarget = targetAmount;
+      userData.selectedFee = feeAmount;
+
+      document.getElementById('continue-btn-container').classList.remove('hidden');
+    }
+
+    // Transition to Loader 2
+    function startSecondAnalysis() {
+      document.getElementById('step-2').classList.add('hidden');
+      document.getElementById('loader-2').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('loader-2').classList.add('hidden');
+        setupStepThree();
+        document.getElementById('step-3').classList.remove('hidden');
+      }, 6000);
+    }
+
+    // Set up Step 3 UI
+    function setupStepThree() {
+      document.getElementById('summary-name').textContent = userData.name;
+      document.getElementById('summary-id').textContent = userData.id;
+      document.getElementById('summary-current').textContent = `Ksh ${userData.currentLimit.toLocaleString()}`;
+      document.getElementById('summary-target').textContent = `Ksh ${userData.selectedTarget.toLocaleString()}`;
+      document.getElementById('summary-fee').textContent = `Ksh ${userData.selectedFee.toLocaleString()}`;
+    }
+  </script>
+</body>
+</html>
