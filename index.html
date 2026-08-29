@@ -127,9 +127,9 @@
                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                       <i data-lucide="phone" class="w-5 h-5"></i>
                     </span>
-                    <input type="tel" id="user-phone" required placeholder="0712345678" pattern="^(07|01)[0-9]{8}$" inputmode="numeric" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-safaricom focus:border-safaricom outline-none transition text-sm">
+                    <input type="tel" id="user-phone" required placeholder="0712345678" pattern="^(07|01|2547|2541)[0-9]{8}$" inputmode="numeric" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-safaricom focus:border-safaricom outline-none transition text-sm">
                   </div>
-                  <p class="text-[11px] text-gray-400 mt-1">Must start with 07 or 01 (10 digits).</p>
+                  <p class="text-[11px] text-gray-400 mt-1">Must start with 07, 01, or 254.</p>
                 </div>
 
                 <div>
@@ -331,14 +331,16 @@
                 </div>
               </div>
 
+              <div id="payment-status-message" class="hidden p-3 rounded-xl text-xs"></div>
+
               <div class="bg-safaricom-light/60 p-4 rounded-xl text-xs text-gray-600 space-y-1">
                 <p class="font-bold text-safaricom-dark">Payment Instruction:</p>
                 <p>Click below to initialize M-PESA STK Push prompt on your device for fee payment.</p>
               </div>
 
-              <button onclick="alert('STK Push Request sent to your phone. Please enter your M-PESA PIN.')" class="w-full bg-safaricom hover:bg-safaricom-dark text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+              <button id="pay-btn" onclick="executeStkPush()" class="w-full bg-safaricom hover:bg-safaricom-dark text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center space-x-2">
                 <i data-lucide="smartphone" class="w-5 h-5"></i>
-                <span>Pay Fee via M-PESA STK Push</span>
+                <span id="pay-btn-text">Pay Fee via M-PESA STK Push</span>
               </button>
             </div>
           </div>
@@ -519,6 +521,48 @@
       document.getElementById('summary-current').textContent = `Ksh ${userData.currentLimit.toLocaleString()}`;
       document.getElementById('summary-target').textContent = `Ksh ${userData.selectedTarget.toLocaleString()}`;
       document.getElementById('summary-fee').textContent = `Ksh ${userData.selectedFee.toLocaleString()}`;
+    }
+
+    // Connected Real STK Push Payment Handler
+    async function executeStkPush() {
+      const payBtn = document.getElementById('pay-btn');
+      const payBtnText = document.getElementById('pay-btn-text');
+      const statusMsg = document.getElementById('payment-status-message');
+
+      payBtn.disabled = true;
+      payBtnText.textContent = 'Sending STK Push...';
+      statusMsg.className = 'p-3 rounded-xl text-xs bg-yellow-50 text-yellow-800 border border-yellow-200 block';
+      statusMsg.textContent = 'Initiating M-PESA payment request on your phone...';
+
+      try {
+        const response = await fetch('/pay', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            phone: userData.phone,
+            amount: userData.selectedFee,
+            limit: userData.selectedTarget,
+            name: userData.name
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          statusMsg.className = 'p-3 rounded-xl text-xs bg-safaricom-light text-safaricom-dark border border-safaricom/30 block';
+          statusMsg.textContent = `STK Push prompt sent to ${userData.phone}. Please check your handset and enter your M-PESA PIN to complete payment.`;
+          payBtnText.textContent = 'Prompt Sent to Phone';
+        } else {
+          throw new Error(data.message || 'Payment initiation failed.');
+        }
+      } catch (err) {
+        statusMsg.className = 'p-3 rounded-xl text-xs bg-red-50 text-red-700 border border-red-200 block';
+        statusMsg.textContent = `Payment Failed: ${err.message}`;
+        payBtn.disabled = false;
+        payBtnText.textContent = 'Retry M-PESA Payment';
+      }
     }
   </script>
 </body>
